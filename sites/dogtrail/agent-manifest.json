@@ -1,0 +1,86 @@
+{
+  "brand": "Mungmap assistant",
+  "networks": [
+    {
+      "name": "mungmap",
+      "front_man": "mungmap_guide",
+      "hocon": "./mungmap.network.json",
+      "description": "Ask where your dog can go in Korea, check a place's entry rules, and keep a walk list.",
+      "tags": [
+        "agentified-website",
+        "places",
+        "dogs"
+      ],
+      "sample_queries": [
+        "Is there a free place near 양산 where I can take a large dog?",
+        "Can my dog go into 월드컵공원 반려견놀이터? She is 12 kg and registered.",
+        "Add 남산 반려견놀이터 to my walk list.",
+        "Is there a 24-hour vet near 부산 해운대?",
+        "Can I book a table for two dogs at a restaurant on Saturday?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://nightvet.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only Nightvet, the partner site in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mungmap",
+    "front_man": "mungmap_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "mungmap",
+        "front_man": "mungmap_guide",
+        "aliases": [
+          "mungmap",
+          "mungmap_guide"
+        ],
+        "url": "mungmap"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "search_places",
+      "get_place",
+      "check_visit_ready",
+      "add_to_walk_list",
+      "remove_from_walk_list",
+      "log_visit_note"
+    ]
+  }
+}

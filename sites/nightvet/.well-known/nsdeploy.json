@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "nightvet",
+      "front_man": "nightvet_desk",
+      "aliases": [
+        "nightvet",
+        "nightvet_desk"
+      ],
+      "url": "nightvet"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

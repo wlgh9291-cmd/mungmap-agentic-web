@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "mungmap",
+      "front_man": "mungmap_guide",
+      "aliases": [
+        "mungmap",
+        "mungmap_guide"
+      ],
+      "url": "mungmap"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

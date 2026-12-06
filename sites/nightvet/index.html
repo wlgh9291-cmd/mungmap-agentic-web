@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightvet — 24-hour animal clinics in Korea</title>
+  <meta name="description" content="Find an animal clinic that is open at night or around the clock, by province and district, and check its phone number before you drive. An open agentic website: callable by other agents.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">☾</span> Nightvet</p>
+      <p class="brand-sub">24-hour and emergency animal clinics in Korea, with the phone number first.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">It is late. Where do I take my dog?</h1>
+      <p class="lede">
+        Search the clinics that are registered as 24-hour or night-open, by province and district.
+        This page is a directory, not a diagnosis: it gives you the address, the phone number and
+        what to have ready, and it says plainly when a record does not confirm a clinic's hours.
+      </p>
+      <p class="urgent">In an emergency, call the clinic before you leave. If you cannot reach one, call your own vet's emergency line.</p>
+    </section>
+
+    <section id="clinics" class="panel" aria-labelledby="clinics-title">
+      <div class="panel-head">
+        <h2 id="clinics-title">Find a clinic</h2>
+        <p class="hint">Other agent websites may ask this same list, after their visitor approves.</p>
+      </div>
+
+      <form class="filters" id="filters" autocomplete="off">
+        <div class="field">
+          <label for="sido">Province</label>
+          <select id="sido" name="sido"><option value="">All provinces</option></select>
+        </div>
+        <div class="field">
+          <label for="district">District or town</label>
+          <input id="district" name="district" type="search" placeholder="예: 해운대구, 양산시">
+        </div>
+        <div class="field">
+          <label for="word">Name</label>
+          <input id="word" name="word" type="search" placeholder="Clinic name">
+        </div>
+        <div class="field check">
+          <label><input id="only24" name="only24" type="checkbox"> 24-hour only</label>
+        </div>
+      </form>
+
+      <p class="count" id="count" role="status" aria-live="polite">Loading clinics…</p>
+      <ol class="clinics" id="results"></ol>
+      <button type="button" class="more" id="more" hidden>Show more</button>
+    </section>
+
+    <section id="detail-panel" class="panel detail" aria-labelledby="detail-title" hidden>
+      <div class="panel-head">
+        <h2 id="detail-title">Clinic</h2>
+        <button type="button" class="link" id="detail-close">Close</button>
+      </div>
+      <div id="detail"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="ready-title">
+      <h2 id="ready-title">Before you drive</h2>
+      <ol class="ready">
+        <li>Call ahead and ask whether the clinic is open now and can take your animal's case.</li>
+        <li>Bring the animal registration record and the vaccination record if you have them.</li>
+        <li>Note the time symptoms started, and anything the animal may have eaten or touched.</li>
+        <li>Keep the animal warm and quiet in a carrier or a blanket, away from other animals.</li>
+      </ol>
+      <p class="fine">This list is administrative. It is not veterinary advice and does not replace a vet's examination.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Nightvet</h2>
+      <p>Ask for a clinic by province, district or name, or ask which ones are registered as open 24 hours.</p>
+      <p class="assistant-note">Your messages and the page data they read go to the AI provider you choose below. This site has no server and cannot call a clinic for you.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="panel about" aria-labelledby="about-title">
+      <h2 id="about-title">Where the records come from</h2>
+      <p>
+        Clinic names, addresses and phone numbers are from the Ministry of the Interior's animal-hospital licence data;
+        the 24-hour flag is from the national animal-protection system's published list of clinics that report
+        24-hour service. Base date 2026-12-03. Hours change without notice, so a 24-hour flag is a lead, not a promise.
+      </p>
+      <ul class="files">
+        <li><a href="agent-manifest.json">agent-manifest.json</a> — this site's network and what a caller fetches</li>
+        <li><a href="nightvet.network.json">nightvet.network.json</a> — the agents and the tools they may call</li>
+        <li><a href="bridge/action-bridge.html">bridge/action-bridge.html</a> — how another agent site reads this list, after its visitor approves</li>
+      </ul>
+      <p class="fine">No account, no cookies, no analytics. Data offered as-is, without warranty.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Nightvet · the emergency-care partner of <a id="partner-link" href="#">Mungmap</a>, a guide to places a dog can go in Korea. Both are open agentic websites.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { App } from "./script.js";
+    await App.page.ready();
+  </script>
+</body>
+</html>

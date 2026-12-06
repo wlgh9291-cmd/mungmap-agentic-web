@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mungmap — where your dog can go today</title>
+  <meta name="description" content="Find a dog playground, café or rest stop, check it against the place's own entry rules, and ask a 24-hour vet on another site — in your browser, on your own key.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#places">Skip to the list</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <p class="brand"><span class="brand-mark" aria-hidden="true">◍</span> Mungmap</p>
+      <p class="brand-sub">멍멍 + map. Where your dog can go, told by the place's own rules.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Where can my dog go today?</h1>
+      <p class="lede">
+        Search dog playgrounds, companion cafés, rest stops and training grounds across Korea.
+        Ask the assistant in your own words, or filter below. Nothing here guesses: when a rule
+        is not in the source, the answer says so and gives you the phone number.
+      </p>
+      <ul class="pillars">
+        <li><strong>Rules, not vibes.</strong> Entry checks run in the page's own code, from the record.</li>
+        <li><strong>Your key, your browser.</strong> The assistant runs here, on the model you pick.</li>
+        <li><strong>Another site answers too.</strong> A 24-hour vet question goes to Nightvet, after you approve.</li>
+      </ul>
+    </section>
+
+    <section id="places" class="panel" aria-labelledby="places-title">
+      <div class="panel-head">
+        <h2 id="places-title">Find a place</h2>
+        <p class="hint">Filters apply to the list below and to the assistant's searches.</p>
+      </div>
+
+      <form class="filters" id="filters" autocomplete="off">
+        <div class="field wide">
+          <label for="q">Word in the name, area or note</label>
+          <input id="q" name="q" type="search" placeholder="예: 양산, 물놀이, 통나무" enterkeyhint="search">
+        </div>
+        <div class="field">
+          <label for="zone">Region</label>
+          <select id="zone" name="zone"><option value="">All regions</option></select>
+        </div>
+        <div class="field">
+          <label for="kind">Kind of place</label>
+          <select id="kind" name="kind"><option value="">Any kind</option></select>
+        </div>
+        <div class="field">
+          <label for="size">Your dog</label>
+          <select id="size" name="size">
+            <option value="">Not set</option>
+            <option value="small">Small (under 40 cm at the withers)</option>
+            <option value="large">Large (40 cm and over)</option>
+          </select>
+        </div>
+        <div class="field check">
+          <label><input id="registered" name="registered" type="checkbox"> My dog is registered</label>
+        </div>
+        <div class="field check">
+          <label><input id="freeOnly" name="freeOnly" type="checkbox"> Free entry only</label>
+        </div>
+      </form>
+
+      <p class="count" id="count" role="status" aria-live="polite">Loading places…</p>
+      <ol class="places" id="results"></ol>
+      <button type="button" class="more" id="more" hidden>Show more</button>
+    </section>
+
+    <section id="detail-panel" class="panel detail" aria-labelledby="detail-title" hidden>
+      <div class="panel-head">
+        <h2 id="detail-title">Place</h2>
+        <button type="button" class="link" id="detail-close">Close</button>
+      </div>
+      <div id="detail"></div>
+    </section>
+
+    <section id="walklist-panel" class="panel" aria-labelledby="walklist-title">
+      <div class="panel-head">
+        <h2 id="walklist-title">My walk list</h2>
+        <button type="button" class="link" id="walklist-note">Saved in this browser only</button>
+      </div>
+      <ol class="walklist" id="walklist"></ol>
+      <p class="empty" id="walklist-empty">Nothing saved yet. Add a place from the list, or ask the assistant to add one.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Mungmap</h2>
+      <p>Ask in plain language: “a free fenced park near Yangsan for a large dog”, “is my dog allowed in?”, “any 24-hour vet near there?”</p>
+      <p class="assistant-note">Your messages and the page data they read go to the AI provider you choose below. A question about a vet is sent to Nightvet, another site, only after you approve it there. Nothing that cannot be undone happens without your confirmation.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="panel about" aria-labelledby="about-title">
+      <h2 id="about-title">What this page is</h2>
+      <p>
+        Mungmap is an <strong>open agentic website</strong>: it publishes its agent network as a JSON file
+        next to the page, and a runtime in your browser runs that network on the model and key you choose.
+        The site's owner pays for no model calls, and sees no chat.
+      </p>
+      <ul class="files">
+        <li><a href="agent-manifest.json">agent-manifest.json</a> — the network, its entry agent and the files a caller fetches</li>
+        <li><a href="mungmap.network.json">mungmap.network.json</a> — the agents, their instructions and the tools they may call</li>
+        <li><a href="bridge/action-bridge.html">bridge/action-bridge.html</a> — how another agent site reads this data, after your approval</li>
+      </ul>
+      <p class="fine">
+        Place records are compiled from Korean public sources (municipal dog-playground notices, the Ministry of the
+        Interior's animal-related licence data, and the national animal-protection system's 24-hour hospital notices),
+        with the last check on 2026-12-03. Hours, fees and rules change: call before you drive.
+        Data is offered as-is, without warranty. No account, no cookies, no analytics.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Mungmap · an entry for the <a href="https://cognizant-agenticweb.devpost.com/" rel="noopener">Open Agentic Web Challenge</a>. Emergency care questions go to <a id="partner-link" href="#"><strong>Nightvet</strong></a>, a separate agentic site.</p>
+      <p class="fine">This is not veterinary advice. In an emergency, call the clinic before you leave.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { App } from "./script.js";
+    await App.page.ready();
+  </script>
+</body>
+</html>

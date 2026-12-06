@@ -1,0 +1,79 @@
+{
+  "brand": "Nightvet assistant",
+  "networks": [
+    {
+      "name": "nightvet",
+      "front_man": "nightvet_desk",
+      "hocon": "./nightvet.network.json",
+      "description": "Find an animal clinic in Korea that is open at night or around the clock, with the phone number first.",
+      "tags": [
+        "agentified-website",
+        "animal-care",
+        "directory"
+      ],
+      "sample_queries": [
+        "Is there a 24-hour animal clinic in 부산 해운대구?",
+        "Find a clinic in 양산시.",
+        "What is the phone number of 020동물의료센터?",
+        "Which clinic near me is open right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only directory: it calls no partner site. Its shared reads answer any caller after that caller's visitor approves."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "nightvet",
+    "front_man": "nightvet_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2b3a63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "nightvet",
+        "front_man": "nightvet_desk",
+        "aliases": [
+          "nightvet",
+          "nightvet_desk"
+        ],
+        "url": "nightvet"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "search_vets",
+      "get_vet"
+    ]
+  }
+}
