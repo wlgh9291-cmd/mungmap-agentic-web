@@ -132,10 +132,3 @@ export function visitReady(place, dog = {}) {
     caveat: "This is a reading of the published record, not a booking or a permission. Hours and rules change; call before a long drive.",
   };
 }
-
-/** The value the runtime uses to show a place's own facts in one line. */
-export function oneLine(place) {
-  return [place.name, place.area, place.hours, place.free ? "free" : place.feeDog || place.feeHuman]
-    .filter(Boolean)
-    .join(" · ");
-}
