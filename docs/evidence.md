@@ -46,8 +46,11 @@ ok 8 - an unknown id is refused with a reason, not an exception
 ok 9 - the walk list adds, reports and removes a place
 ok 10 - a visit note is kept on the page and a too-short one is refused
 ok 11 - the partner is declared with its origin and a consent label
-# tests 11
-# pass 11
+ok 12 - the front agent is offered every website action as a tool
+ok 13 - a scripted turn searches the list through the runtime and answers from the receipt
+ok 14 - the front agent delegates the entry question to entry_desk, which runs the site's rule check
+# tests 14
+# pass 14
 # fail 0
 
 $ node --test "sites/nightvet/tests/*.test.mjs"

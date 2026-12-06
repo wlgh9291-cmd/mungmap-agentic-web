@@ -70,7 +70,7 @@ run a community feed it cannot host.
   the same answer because they run the same function.
 - Static hosting on Vercel with `Access-Control-Allow-Origin: *` on the published agent files,
   and the required Content-Security-Policy on `runtime/sandbox-worker.js`.
-- Tests: 17 Node tests drive the real runtime objects (`ActionRegistry`, `AgentNetwork`,
+- Tests: 20 Node tests drive the real runtime objects (`ActionRegistry`, `AgentNetwork`,
   `validateNetwork`) and the real page code; both live sites pass the challenge's
   `check_partner.mjs` in both directions.
 

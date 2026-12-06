@@ -50,6 +50,9 @@ the two sites may talk.
 | `scripts/deploy.py` | Static deploy to Vercel through its REST API, with no CLI |
 | `docs/` | Specification notes, design decisions, conformance evidence and screenshots |
 
+`sites/*/tests/scripted_model.mjs` is copied unchanged from the challenge repository
+(`skills/agentify-website/templates/tests/`, Apache-2.0); everything else here is ours.
+
 Each site publishes exactly what the specification asks for:
 
 | File | Purpose |

@@ -163,3 +163,74 @@ test("the partner is declared with its origin and a consent label", () => {
   assert.ok(config.link_labels[partner], "the consent card has a label");
   assert.ok(manifest.allowed_peers.includes(new URL(partner).origin));
 });
+
+// ---- the model loop, with a scripted model instead of a provider ---------------------
+
+import { TraceBus } from "../runtime/trace.js";
+import { buildToolTable, runAgent } from "../runtime/runner.js";
+import { ScriptedModel } from "./scripted_model.mjs";
+
+function runnerContext(registry, model) {
+  return {
+    network,
+    manifest,
+    actions: registry,
+    baseOrigin: BASE,
+    displayOrigin: new URL(BASE).host,
+    trace: new TraceBus(),
+    isTop: true,
+    frontMan: network.findFrontMan(),
+    history: [],
+    llm: model,
+    confirmWebsiteActions: () => true,
+  };
+}
+
+test("the front agent is offered every website action as a tool", async () => {
+  const reg = await registry();
+  const ctx = runnerContext(reg, new ScriptedModel([]));
+  const spec = network.getAgentSpec(network.findFrontMan());
+  const table = await buildToolTable(ctx, spec, [], null);
+  const names = [...table.toolByName.keys()].filter((name) => name.startsWith("website_"));
+  assert.deepEqual(
+    names.sort(),
+    manifest.actions.agentTools.map((name) => `website_${name}`).sort(),
+  );
+  assert.ok(table.toolByName.has("entry_desk"), "the front agent can delegate to entry_desk");
+  assert.ok(table.toolByName.has("nightvet"), "the front agent can ask Nightvet");
+});
+
+test("a scripted turn searches the list through the runtime and answers from the receipt", async () => {
+  const reg = await registry();
+  const model = new ScriptedModel([
+    { tool: "website_search_places", arguments: { zone: "서울", limit: 5 } },
+    { text: "Here are places in 서울." },
+  ]);
+  const ctx = runnerContext(reg, model);
+  const result = await runAgent(ctx, ctx.frontMan, "A place in Seoul", null, []);
+  assert.ok(model.toolNames(0).includes("website_search_places"));
+  const receipt = model.toolResults(1)[0];
+  assert.equal(receipt.status, "succeeded");
+  assert.ok(receipt.result.total > 0);
+  assert.match(result.text, /서울/);
+});
+
+test("the front agent delegates the entry question to entry_desk, which runs the site's rule check", async () => {
+  const reg = await registry();
+  const park = pick((place) => /필수/.test(place.reg || ""));
+  const model = new ScriptedModel([
+    { tool: "entry_desk", arguments: { request: `${park.id}, small dog, registered` } },
+    { tool: "website_check_visit_ready", arguments: { id: park.id, size: "small", registered: true } },
+    { text: `verdict for ${park.name}` },
+    { text: "End of turn." },
+  ]);
+  const ctx = runnerContext(reg, model);
+  await runAgent(ctx, ctx.frontMan, "May my registered small dog go in?", null, []);
+  // entry_desk ran the site's own rule check and got a receipt.
+  const inner = model.toolResults(2)[0];
+  assert.equal(inner.status, "succeeded", inner.error);
+  assert.equal(inner.result.placeId, park.id);
+  // Its answer came back to the front agent as a tool result.
+  const back = model.toolResults(3)[0];
+  assert.match(JSON.stringify(back), /verdict/);
+});

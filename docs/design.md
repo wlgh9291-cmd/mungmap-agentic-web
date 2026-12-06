@@ -71,7 +71,7 @@ sites/dogtrail/                       sites/nightvet/
   mungmap.hocon → mungmap.network.json     nightvet.hocon → nightvet.network.json
   agent-manifest.json                      agent-manifest.json
   runtime/  (reference runtime copy)       runtime/
-  tests/  (11)                             tests/  (6)
+  tests/  (14)                             tests/  (6)
 ```
 
 The network is authored as HOCON (the canonical form) and published as resolved JSON by the
